@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario para Desarrollo de Página Web</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #00bcd4 0%, #2196f3 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 2.8em;
+            margin: 0;
+            background: linear-gradient(45deg, #00bcd4, #2196f3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        .header h2 {
+            color: #333;
+            font-size: 2em;
+            margin: 20px 0 10px 0;
+            font-weight: 600;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: #f8f9ff;
+            border-radius: 15px;
+            border-left: 5px solid #00bcd4;
+        }
+
+        .section h2 {
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 1.6em;
+            display: flex;
+            align-items: center;
+        }
+
+        .section h2::before {
+            display: none;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 1.05em;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="tel"],
+        .form-group input[type="date"],
+        .form-group input[type="url"],
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #00bcd4;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 188, 212, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #f0f0f0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .checkbox-item:hover {
+            border-color: #00bcd4;
+            background: #f8f9ff;
+        }
+
+        .checkbox-item input[type="checkbox"],
+        .checkbox-item input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            accent-color: #00bcd4;
+            cursor: pointer;
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .service-input {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .service-input input[type="text"] {
+            flex: 1;
+            margin: 0;
+        }
+
+        .references-list {
+            margin-top: 15px;
+        }
+
+        .references-list input {
+            margin-bottom: 10px;
+        }
+
+        .color-input-group {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .color-input-group input[type="text"] {
+            flex: 1;
+        }
+
+        .color-preview {
+            width: 50px;
+            height: 40px;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+        }
+
+        .submit-section {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            background: linear-gradient(135deg, #00bcd4 0%, #2196f3 100%);
+            border-radius: 15px;
+        }
+
+        .submit-btn {
+            background: white;
+            color: #333;
+            padding: 18px 50px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .signature-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        /* Elementos ocultos por defecto */
+        .hidden {
+            display: none;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .show {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Mensajes de éxito y error */
+        .message {
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+        }
+
+        .error-field {
+            border-color: #dc3545 !important;
+            background-color: #fff5f5;
+        }
+
+        .error-text {
+            color: #dc3545;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                padding: 20px;
+            }
+
+            .services-grid,
+            .signature-section {
+                grid-template-columns: 1fr;
+            }
+
+            .color-input-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+
+            .logo-section {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .logo {
+                width: 50px;
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-section">
+                <img src="assets/logo.png" alt="Azokia LLC" class="logo">
+                <h1>Azokia LLC</h1>
+            </div>
+            <h2>Formulario para Desarrollo de Página Web</h2>
+            <p>Complete toda la información necesaria para comenzar el desarrollo de su sitio web</p>
+        </div>
+
+        <!-- Mensaje de éxito/error -->
+        <div id="messageContainer" class="hidden"></div>
+
+        <form id="webDevForm" method="POST">
+            <!-- Información de Contacto -->
+            <div class="section">
+                <h2>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 10px;">
+                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="#00bcd4"/>
+                    </svg>
+                    Información de Contacto
+                </h2>
+                <div class="form-group">
+                    <label for="cliente">Cliente / Empresa: *</label>
+                    <input type="text" id="cliente" name="cliente" required>
+                    <div class="error-text hidden" id="cliente-error"></div>
+                </div>
+                <div class="form-group">
+                    <label for="telefono">Teléfono: *</label>
+                    <input type="tel" id="telefono" name="telefono" required>
+                    <div class="error-text hidden" id="telefono-error"></div>
+                </div>
+                <div class="form-group">
+                    <label for="email">Correo electrónico: *</label>
+                    <input type="email" id="email" name="email" required>
+                    <div class="error-text hidden" id="email-error"></div>
+                </div>
+            </div>
+
+            <!-- Información General del Negocio -->
+            <div class="section">
+                <h2>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 10px;">
+                        <path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z" fill="#00bcd4"/>
+                    </svg>
+                    Información General del Negocio
+                </h2>
+                <div class="form-group">
+                    <label for="nombreComercial">Nombre comercial de la empresa: *</label>
+                    <input type="text" id="nombreComercial" name="nombreComercial" required>
+                    <div class="error-text hidden" id="nombreComercial-error"></div>
+                </div>
+                <div class="form-group">
+                    <label for="descripcionNegocio">Descripción breve del negocio: *</label>
+                    <textarea id="descripcionNegocio" name="descripcionNegocio" placeholder="Cuéntenos brevemente sobre su negocio..." required></textarea>
+                    <div class="error-text hidden" id="descripcionNegocio-error"></div>
+                </div>
+                <div class="form-group">
+                    <label for="direccion">Dirección física (si aplica):</label>
+                    <input type="text" id="direccion" name="direccion">
+                </div>
+                <div class="form-group">
+                    <label for="telefonoContacto">Teléfono(s) de contacto:</label>
+                    <input type="tel" id="telefonoContacto" name="telefonoContacto">
+                </div>
+                <div class="form-group">
+                    <label for="correoCorporativo">Correo(s) corporativo(s):</label>
+                    <input type="email" id="correoCorporativo" name="correoCorporativo">
+                </div>
+                <div class="form-group">
+                    <label>Redes sociales:</label>
+                    <input type="text" name="facebook" placeholder="Facebook URL" style="margin-bottom: 10px;">
+                    <input type="text" name="instagram" placeholder="Instagram URL" style="margin-bottom: 10px;">
+                    <input type="text" name="tiktok" placeholder="TikTok URL" style="margin-bottom: 10px;">
+                    <input type="text" name="linkedin" placeholder="LinkedIn URL" style="margin-bottom: 10px;">
+                    <input type="text" name="otraRed" placeholder="Otra red social">
+                </div>
+            </div>
+
+            <!-- Detalles de la Página Web -->
+            <div class="section">
+                <h2>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 10px;">
+                        <path d="M20,3H4C2.89,3 2,3.89 2,5V19A2,2 0 0,0 4,21H20A2,2 0 0,0 22,19V5C22,3.89 21.1,3 20,3M20,5V7H4V5H20M20,19H4V9H20V19M6,11H14V13H6V11M6,15H18V17H6V15Z" fill="#00bcd4"/>
+                    </svg>
+                    Detalles de la Página Web
+                </h2>
+                <div class="form-group">
+                    <label>Objetivo principal de la página web: *</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="servicios" name="objetivo" value="servicios">
+                            <label for="servicios">Presentación de servicios</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="ecommerce" name="objetivo" value="ecommerce">
+                            <label for="ecommerce">Venta de productos (E-commerce)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="portafolio" name="objetivo" value="portafolio">
+                            <label for="portafolio">Portafolio de trabajos</label>
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-top: 15px;">
+                        <input type="text" name="objetivoOtro" placeholder="Otro objetivo...">
+                    </div>
+                    <div class="error-text hidden" id="objetivo-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Secciones necesarias:</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="inicio" name="secciones" value="inicio" checked>
+                            <label for="inicio">Inicio (Home)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="nosotros" name="secciones" value="nosotros" checked>
+                            <label for="nosotros">Nosotros</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="contacto-seccion" name="secciones" value="contacto" checked>
+                            <label for="contacto-seccion">Contacto</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="faq" name="secciones" value="faq" checked>
+                            <label for="faq">Preguntas Frecuentes (FAQ)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="testimonios" name="secciones" value="testimonios" checked>
+                            <label for="testimonios">Testimonios</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="blog" name="secciones" value="blog">
+                            <label for="blog">Blog / Noticias</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Servicios que ofrece su empresa:</label>
+                    <div class="services-grid">
+                        <div class="service-input">
+                            <span>1.</span>
+                            <input type="text" name="servicio1" placeholder="Servicio 1">
+                        </div>
+                        <div class="service-input">
+                            <span>2.</span>
+                            <input type="text" name="servicio2" placeholder="Servicio 2">
+                        </div>
+                        <div class="service-input">
+                            <span>3.</span>
+                            <input type="text" name="servicio3" placeholder="Servicio 3">
+                        </div>
+                        <div class="service-input">
+                            <span>4.</span>
+                            <input type="text" name="servicio4" placeholder="Servicio 4">
+                        </div>
+                        <div class="service-input">
+                            <span>5.</span>
+                            <input type="text" name="servicio5" placeholder="Servicio 5">
+                        </div>
+                        <div class="service-input">
+                            <span>6.</span>
+                            <input type="text" name="servicio6" placeholder="Servicio 6">
+                        </div>
+                    </div>
+                    <p style="font-size: 0.9em; color: #666; margin-top: 10px;">
+                        * Cada servicio puede requerir una página dedicada en su sitio web
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <label>Idiomas de la web: *</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="espanol" name="idiomas" value="espanol" checked>
+                            <label for="espanol">Español</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="ingles" name="idiomas" value="ingles">
+                            <label for="ingles">Inglés</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="bilingue" name="idiomas" value="bilingue">
+                            <label for="bilingue">Bilingüe (Español + Inglés)</label>
+                        </div>
+                    </div>
+                    <input type="text" name="otroIdioma" placeholder="Otro idioma..." style="margin-top: 15px;">
+                    <div class="error-text hidden" id="idiomas-error"></div>
+                </div>
+            </div>
+
+            <!-- Contenido y Materiales -->
+            <div class="section">
+                <h2>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 10px;">
+                        <path d="M21,17H7V3H21M21,1H7A2,2 0 0,0 5,3V17A2,2 0 0,0 7,19H21A2,2 0 0,0 23,17V3A2,2 0 0,0 21,1M3,5V21A2,2 0 0,0 5,23H19V21H5V5H3M15.96,10.29L13.21,13.83L11.25,11.47L8.5,15H19.5L15.96,10.29Z" fill="#00bcd4"/>
+                    </svg>
+                    Contenido y Materiales
+                </h2>
+                <div class="form-group">
+                    <label>Imágenes y fotografías: *</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="radio" id="imagenesCliente" name="imagenes" value="cliente" required>
+                            <label for="imagenesCliente">Las proporcionará el cliente</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="radio" id="imagenesStock" name="imagenes" value="stock" required>
+                            <label for="imagenesStock">Buscar imágenes de stock</label>
+                        </div>
+                    </div>
+                    <div class="error-text hidden" id="imagenes-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Textos para cada página: *</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="radio" id="textosCliente" name="textos" value="cliente" required>
+                            <label for="textosCliente">El cliente los enviará</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="radio" id="copywriting" name="textos" value="copywriting" required>
+                            <label for="copywriting">Necesito servicio de copywriting</label>
+                        </div>
+                    </div>
+                    <div class="error-text hidden" id="textos-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="palabrasClave">Palabras clave para SEO:</label>
+                    <input type="text" id="palabrasClave" name="palabrasClave" placeholder="Ej: diseño web, desarrollo, marketing digital...">
+                </div>
+            </div>
+
+            <!-- Información Técnica -->
+            <div class="section">
+                <h2>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 10px;">
+                        <path d="M22,3H2C0.91,3.04 0.04,3.91 0,5V19C0.04,20.09 0.91,20.96 2,21H22C23.09,20.96 23.96,20.09 24,19V5C23.96,3.91 23.09,3.04 22,3M22,19H2V5H22V19M6.68,14.82V10.5H8.18C9.54,10.5 10.59,11.16 10.59,12.66C10.59,14.16 9.46,14.82 8.18,14.82H6.68M8.22,11.5H7.68V13.82H8.22C8.63,13.82 9.09,13.54 9.09,12.66C9.09,11.78 8.63,11.5 8.22,11.5M13.27,10.5V14.82H12.27V10.5H13.27M16.15,10.5C17.64,10.5 18.14,11.94 18.14,12.66C18.14,13.65 17.5,14.82 16.15,14.82H14.68V10.5H16.15M15.68,11.5V13.82H16.15C16.5,13.82 17.14,13.07 17.14,12.66C17.14,12.25 16.95,11.5 16.15,11.5H15.68Z" fill="#00bcd4"/>
+                    </svg>
+                    Información Técnica
+                </h2>
+                <div class="form-group">
+                    <label>Dominio: *</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="radio" id="tieneDominio" name="dominio" value="tiene" required>
+                            <label for="tieneDominio">Sí, ya lo tengo</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="radio" id="necesitaDominio" name="dominio" value="necesita" required>
+                            <label for="necesitaDominio">No, necesito que lo registres</label>
+                        </div>
+                    </div>
+                    <div class="error-text hidden" id="dominio-error"></div>
+                </div>
+
+                <div class="form-group hidden" id="dominio-existente-group">
+                    <label for="dominioExistente">Ingrese su dominio actual: *</label>
+                    <input type="text" id="dominioExistente" name="dominioExistente" placeholder="www.ejemplo.com">
+                    <div class="error-text hidden" id="dominioExistente-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Hosting: *</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="radio" id="tieneHosting" name="hosting" value="tiene" required>
+                            <label for="tieneHosting">Sí, ya tengo</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="radio" id="necesitaHosting" name="hosting" value="necesita" required>
+                            <label for="necesitaHosting">No, necesito que lo gestiones</label>
+                        </div>
+                    </div>
+                    <div class="error-text hidden" id="hosting-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Correo corporativo: *</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="radio" id="necesitaCorreo" name="correoCorp" value="si" required>
+                            <label for="necesitaCorreo">Sí, necesito configurar</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="radio" id="noNecesitaCorreo" name="correoCorp" value="no" required>
+                            <label for="noNecesitaCorreo">No es necesario</label>
+                        </div>
+                    </div>
+                    <div class="error-text hidden" id="correoCorp-error"></div>
+                </div>
+            </div>
+
+            <!-- Referencias y Estilo -->
+            <div class="section">
+                <h2>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 10px;">
+                        <path d="M17.5,12A1.5,1.5 0 0,1 16,10.5A1.5,1.5 0 0,1 17.5,9A1.5,1.5 0 0,1 19,10.5A1.5,1.5 0 0,1 17.5,12M14.5,8A1.5,1.5 0 0,1 13,6.5A1.5,1.5 0 0,1 14.5,5A1.5,1.5 0 0,1 16,6.5A1.5,1.5 0 0,1 14.5,8M9.5,8A1.5,1.5 0 0,1 8,6.5A1.5,1.5 0 0,1 9.5,5A1.5,1.5 0 0,1 11,6.5A1.5,1.5 0 0,1 9.5,8M6.5,12A1.5,1.5 0 0,1 5,10.5A1.5,1.5 0 0,1 6.5,9A1.5,1.5 0 0,1 8,10.5A1.5,1.5 0 0,1 6.5,12M12,3A9,9 0 0,0 3,12A9,9 0 0,0 12,21A1.5,1.5 0 0,0 13.5,19.5C13.5,19.11 13.35,18.76 13.11,18.5C12.88,18.23 12.73,17.88 12.73,17.5A1.5,1.5 0 0,1 14.23,16H16A5,5 0 0,0 21,11C21,6.58 16.97,3 12,3Z" fill="#00bcd4"/>
+                    </svg>
+                    Referencias y Estilo
+                </h2>
+                <div class="form-group">
+                    <label for="coloresPrimarios">Colores principales:</label>
+                    <input type="text" id="coloresPrimarios" name="coloresPrimarios" placeholder="Ej: Azul, Blanco, Negro">
+                </div>
+
+                <div class="form-group">
+                    <label for="coloresSecundarios">Colores secundarios:</label>
+                    <input type="text" id="coloresSecundarios" name="coloresSecundarios" placeholder="Ej: Gris, Verde claro">
+                </div>
+
+                <div class="form-group">
+                    <label>Tipo de estilo:</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="moderno" name="estilo" value="moderno">
+                            <label for="moderno">Moderno</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="minimalista" name="estilo" value="minimalista">
+                            <label for="minimalista">Minimalista</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="elegante" name="estilo" value="elegante">
+                            <label for="elegante">Elegante</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="corporativo" name="estilo" value="corporativo">
+                            <label for="corporativo">Corporativo</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="juvenil" name="estilo" value="juvenil">
+                            <label for="juvenil">Divertido / Juvenil</label>
+                        </div>
+                    </div>
+                    <input type="text" name="otroEstilo" placeholder="Otro estilo..." style="margin-top: 15px;">
+                </div>
+
+                <div class="form-group">
+                    <label>Páginas de referencia que le gusten:</label>
+                    <div class="references-list">
+                        <input type="url" name="referencia1" placeholder="URL de referencia 1">
+                        <input type="url" name="referencia2" placeholder="URL de referencia 2">
+                        <input type="url" name="referencia3" placeholder="URL de referencia 3">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Funcionalidades Especiales -->
+            <div class="section">
+                <h2>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 10px;">
+                        <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4C16.42,4 20,7.58 20,12C20,13.85 19.37,15.55 18.31,16.9L7.1,5.69C8.45,4.63 10.15,4 12,4M12,20C7.58,20 4,16.42 4,12C4,10.15 4.63,8.45 5.69,7.1L16.9,18.31C15.55,19.37 13.85,20 12,20Z" fill="#00bcd4"/>
+                    </svg>
+                    Funcionalidades Especiales
+                </h2>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="formularioContacto" name="funcionalidades" value="formularioContacto">
+                        <label for="formularioContacto">Formulario de contacto</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="whatsapp" name="funcionalidades" value="whatsapp">
+                        <label for="whatsapp">Botón de WhatsApp</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="chatVivo" name="funcionalidades" value="chatVivo">
+                        <label for="chatVivo">Chat en vivo</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="redesSociales" name="funcionalidades" value="redesSociales">
+                        <label for="redesSociales">Integración con redes sociales</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="pasarelaPago" name="funcionalidades" value="pasarelaPago">
+                        <label for="pasarelaPago">Integración con pasarela de pago</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="calendario" name="funcionalidades" value="calendario">
+                        <label for="calendario">Calendario / Reservas online</label>
+                    </div>
+                </div>
+                <div class="form-group" style="margin-top: 20px;">
+                    <input type="text" name="otraFuncionalidad" placeholder="Otra funcionalidad...">
+                </div>
+            </div>
+
+            <!-- Firmas -->
+            <div class="section">
+                <h2>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 10px;">
+                        <path d="M16,1H4A2,2 0 0,0 2,3V17H0V20A1,1 0 0,0 1,21H15A1,1 0 0,0 16,20V17H14V19H4V17H14V3H16V1M9.5,11A2.5,2.5 0 0,1 12,8.5A2.5,2.5 0 0,1 14.5,11A2.5,2.5 0 0,1 12,13.5A2.5,2.5 0 0,1 9.5,11M11,14.5H13C13.18,15.1 13.5,15.5 14,15.5C14.5,15.5 14.82,15.1 15,14.5H16V16H8V14.5H9C9.18,15.1 9.5,15.5 10,15.5S10.82,15.1 11,14.5M20,2V6L18.5,4.5L17,6L15.5,4.5L17,3L18.5,4.5L20,2Z" fill="#00bcd4"/>
+                    </svg>
+                    Firmas y Confirmación
+                </h2>
+                <div class="signature-section">
+                    <div class="form-group">
+                        <label for="firmaCliente">Firma del cliente: *</label>
+                        <input type="text" id="firmaCliente" name="firmaCliente" placeholder="Nombre completo" required>
+                        <div class="error-text hidden" id="firmaCliente-error"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="fechaFirma">Fecha:</label>
+                        <input type="date" id="fechaFirma" name="fechaFirma" readonly>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit -->
+            <div class="submit-section">
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 8px; vertical-align: middle;">
+                        <path d="M2,21L23,12L2,3V10L17,12L2,14V21Z" fill="currentColor"/>
+                    </svg>
+                    Enviar Formulario
+                </button>
+                <p style="color: white; margin-top: 15px; opacity: 0.9;">
+                    Una vez enviado, recibirá una confirmación y nos pondremos en contacto.
+                </p>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Establecer fecha actual por defecto
+        document.getElementById('fechaFirma').valueAsDate = new Date();
+
+        // Funciones para mostrar/ocultar elementos
+        function showElement(element) {
+            element.classList.remove('hidden');
+            element.classList.add('show');
+        }
+
+        function hideElement(element) {
+            element.classList.remove('show');
+            element.classList.add('hidden');
+        }
+
+        // Mostrar sección de servicios cuando se selecciona "Presentación de servicios"
+        document.getElementById('servicios').addEventListener('change', function() {
+            // Los servicios siempre están visibles ahora
+            // Esta función se mantiene para compatibilidad futura
+        });
+
+        // Mostrar campo de dominio cuando se selecciona "Sí, ya lo tengo"
+        document.getElementById('tieneDominio').addEventListener('change', function() {
+            const dominioGroup = document.getElementById('dominio-existente-group');
+            const dominioInput = document.getElementById('dominioExistente');
+            if (this.checked) {
+                showElement(dominioGroup);
+                dominioInput.required = true;
+            }
+        });
+
+        document.getElementById('necesitaDominio').addEventListener('change', function() {
+            const dominioGroup = document.getElementById('dominio-existente-group');
+            const dominioInput = document.getElementById('dominioExistente');
+            if (this.checked) {
+                hideElement(dominioGroup);
+                dominioInput.required = false;
+                dominioInput.value = '';
+            }
+        });
+
+        // Manejar selección de idiomas (evitar conflicto entre bilingüe y otros)
+        document.getElementById('bilingue').addEventListener('change', function() {
+            if (this.checked) {
+                document.getElementById('espanol').checked = false;
+                document.getElementById('ingles').checked = false;
+            }
+        });
+
+        document.getElementById('espanol').addEventListener('change', function() {
+            if (this.checked) {
+                document.getElementById('bilingue').checked = false;
+            }
+        });
+
+        document.getElementById('ingles').addEventListener('change', function() {
+            if (this.checked) {
+                document.getElementById('bilingue').checked = false;
+            }
+        });
+
+        // Funciones de validación
+        function validateField(fieldId, message) {
+            const field = document.getElementById(fieldId);
+            const errorDiv = document.getElementById(fieldId + '-error');
+            
+            if (!field.value.trim()) {
+                field.classList.add('error-field');
+                errorDiv.textContent = message;
+                errorDiv.classList.remove('hidden');
+                return false;
+            } else {
+                field.classList.remove('error-field');
+                errorDiv.classList.add('hidden');
+                return true;
+            }
+        }
+
+        function validateCheckboxGroup(name, message) {
+            const checkboxes = document.querySelectorAll(`input[name="${name}"]:checked`);
+            const errorDiv = document.getElementById(name + '-error');
+            
+            if (checkboxes.length === 0) {
+                errorDiv.textContent = message;
+                errorDiv.classList.remove('hidden');
+                return false;
+            } else {
+                errorDiv.classList.add('hidden');
+                return true;
+            }
+        }
+
+        function validateRadioGroup(name, message) {
+            const radios = document.querySelectorAll(`input[name="${name}"]:checked`);
+            const errorDiv = document.getElementById(name + '-error');
+            
+            if (radios.length === 0) {
+                errorDiv.textContent = message;
+                errorDiv.classList.remove('hidden');
+                return false;
+            } else {
+                errorDiv.classList.add('hidden');
+                return true;
+            }
+        }
+
+        function showSuccessMessage() {
+            const messageContainer = document.getElementById('messageContainer');
+            messageContainer.innerHTML = `
+                <div class="message success-message">
+                    <h3>🎉 ¡Felicitaciones!</h3>
+                    <p>Su formulario ha sido enviado exitosamente. Nos pondremos en contacto con usted pronto.</p>
+                </div>
+            `;
+            messageContainer.classList.remove('hidden');
+            messageContainer.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showErrorMessage(message) {
+            const messageContainer = document.getElementById('messageContainer');
+            messageContainer.innerHTML = `
+                <div class="message error-message">
+                    <h3>⚠️ Error en el formulario</h3>
+                    <p>${message}</p>
+                </div>
+            `;
+            messageContainer.classList.remove('hidden');
+            messageContainer.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Validación del formulario
+        document.getElementById('webDevForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Limpiar mensajes previos
+            document.getElementById('messageContainer').classList.add('hidden');
+            
+            let isValid = true;
+            
+            // Validar campos requeridos
+            isValid = validateField('cliente', 'El nombre del cliente es requerido') && isValid;
+            isValid = validateField('telefono', 'El teléfono es requerido') && isValid;
+            isValid = validateField('email', 'El correo electrónico es requerido') && isValid;
+            isValid = validateField('nombreComercial', 'El nombre comercial es requerido') && isValid;
+            isValid = validateField('descripcionNegocio', 'La descripción del negocio es requerida') && isValid;
+            isValid = validateField('firmaCliente', 'La firma del cliente es requerida') && isValid;
+            
+            // Validar grupos de checkboxes y radios
+            isValid = validateCheckboxGroup('objetivo', 'Debe seleccionar al menos un objetivo') && isValid;
+            isValid = validateCheckboxGroup('idiomas', 'Debe seleccionar al menos un idioma') && isValid;
+            isValid = validateRadioGroup('imagenes', 'Debe seleccionar una opción para las imágenes') && isValid;
+            isValid = validateRadioGroup('textos', 'Debe seleccionar una opción para los textos') && isValid;
+            isValid = validateRadioGroup('dominio', 'Debe seleccionar una opción para el dominio') && isValid;
+            isValid = validateRadioGroup('hosting', 'Debe seleccionar una opción para el hosting') && isValid;
+            isValid = validateRadioGroup('correoCorp', 'Debe seleccionar una opción para el correo corporativo') && isValid;
+            
+            // Validar dominio existente si es necesario
+            if (document.getElementById('tieneDominio').checked) {
+                isValid = validateField('dominioExistente', 'Debe ingresar el dominio existente') && isValid;
+            }
+            
+            if (isValid) {
+                // Deshabilitar botón de envío
+                const submitBtn = document.getElementById('submitBtn');
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = `
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 8px; vertical-align: middle; animation: spin 1s linear infinite;">
+                        <path d="M12,4V2A10,10 0 0,0 2,12H4A8,8 0 0,1 12,4Z" fill="currentColor"/>
+                    </svg>
+                    Enviando...
+                `;
+                
+                // Enviar formulario
+                const formData = new FormData(this);
+                
+                // Crear objeto estructurado para n8n
+                const structuredData = {
+                    // Información del cliente
+                    cliente: formData.get('cliente'),
+                    telefono: formData.get('telefono'),
+                    email: formData.get('email'),
+                    fechaEnvio: new Date().toISOString(),
+                    
+                    // Información del negocio
+                    nombreComercial: formData.get('nombreComercial'),
+                    descripcionNegocio: formData.get('descripcionNegocio'),
+                    direccion: formData.get('direccion'),
+                    telefonoContacto: formData.get('telefonoContacto'),
+                    correoCorporativo: formData.get('correoCorporativo'),
+                    
+                    // Redes sociales
+                    redesSociales: {
+                        facebook: formData.get('facebook'),
+                        instagram: formData.get('instagram'),
+                        tiktok: formData.get('tiktok'),
+                        linkedin: formData.get('linkedin'),
+                        otra: formData.get('otraRed')
+                    },
+                    
+                    // Objetivos seleccionados
+                    objetivos: formData.getAll('objetivo'),
+                    objetivoOtro: formData.get('objetivoOtro'),
+                    
+                    // Secciones de la web
+                    seccionesNecesarias: formData.getAll('secciones').join('\n'),
+                    
+                    // Servicios de la empresa
+                    servicios: [
+                        formData.get('servicio1'),
+                        formData.get('servicio2'),
+                        formData.get('servicio3'),
+                        formData.get('servicio4'),
+                        formData.get('servicio5'),
+                        formData.get('servicio6')
+                    ].filter(s => s && s.trim() !== '').join('\n'),
+                    
+                    // Idiomas
+                    idiomas: formData.getAll('idiomas'),
+                    otroIdioma: formData.get('otroIdioma'),
+                    
+                    // Contenido
+                    imagenes: formData.get('imagenes'),
+                    textos: formData.get('textos'),
+                    palabrasClave: formData.get('palabrasClave'),
+                    
+                    // Información técnica
+                    dominio: formData.get('dominio'),
+                    dominioExistente: formData.get('dominioExistente'),
+                    hosting: formData.get('hosting'),
+                    correoCorp: formData.get('correoCorp'),
+                    
+                    // Diseño
+                    coloresPrimarios: formData.get('coloresPrimarios'),
+                    coloresSecundarios: formData.get('coloresSecundarios'),
+                    estilos: formData.getAll('estilo'),
+                    otroEstilo: formData.get('otroEstilo'),
+                    referencias: {
+                        ref1: formData.get('referencia1'),
+                        ref2: formData.get('referencia2'),
+                        ref3: formData.get('referencia3')
+                    },
+                    
+                    // Funcionalidades
+                    funcionalidades: formData.getAll('funcionalidades'),
+                    otraFuncionalidad: formData.get('otraFuncionalidad'),
+                    
+                    // Firma
+                    firmaCliente: formData.get('firmaCliente'),
+                    fechaFirma: formData.get('fechaFirma')
+                };
+
+                // CÁLCULOS AUTOMÁTICOS DE PRECIOS
+                const precios = {
+                    base: 400,
+                    servicio: 30,
+                    copywriting: 15,
+                    dominio: 78,
+                    hosting: 25,
+                    mantenimiento: 35
+                };
+
+                // Contar elementos
+                const serviciosLista = [
+                    formData.get('servicio1'),
+                    formData.get('servicio2'),
+                    formData.get('servicio3'),
+                    formData.get('servicio4'),
+                    formData.get('servicio5'),
+                    formData.get('servicio6')
+                ].filter(s => s && s.trim() !== '');
+
+                const seccionesLista = formData.getAll('secciones');
+                const funcionalidadesLista = formData.getAll('funcionalidades');
+
+                // Cálculos individuales
+                const costoBase = precios.base;
+                const costoServicios = serviciosLista.length * precios.servicio;
+                const paginasTotales = seccionesLista.length + serviciosLista.length;
+                const costoCopywriting = formData.get('textos') === 'copywriting' ? paginasTotales * precios.copywriting : 0;
+                const costoDominio = formData.get('dominio') === 'necesita' ? precios.dominio : 0;
+                const costoHostingMensual = formData.get('hosting') === 'necesita' ? precios.hosting : 0;
+                
+                // Total único
+                const totalUnico = costoBase + costoServicios + costoCopywriting + costoDominio;
+                
+                // Total mensual
+                const totalMensual = costoHostingMensual;
+
+                // Objeto de cálculos detallado
+                const calculosPrecios = {
+                    // Costos individuales
+                    costoBase: costoBase,
+                    costoServicios: costoServicios,
+                    costoCopywriting: costoCopywriting,
+                    costoDominio: costoDominio,
+                    costoHostingMensual: costoHostingMensual,
+                    costoMantenimientoMensual: precios.mantenimiento, // Disponible pero no aplicado automáticamente
+                    
+                    // Totales
+                    totalUnico: totalUnico,
+                    totalMensual: totalMensual,
+                    
+                    // Conteos
+                    cantidadPaginasBase: seccionesLista.length,
+                    cantidadServicios: serviciosLista.length,
+                    cantidadPaginasTotales: paginasTotales,
+                    cantidadFuncionalidades: funcionalidadesLista.length,
+                    
+                    // Flags booleanos
+                    necesitaDominio: formData.get('dominio') === 'necesita',
+                    necesitaHosting: formData.get('hosting') === 'necesita',
+                    necesitaCopywriting: formData.get('textos') === 'copywriting',
+                    tieneEcommerce: formData.getAll('objetivo').includes('ecommerce'),
+                    esBilingue: formData.getAll('idiomas').includes('bilingue'),
+                    
+                    // Desglose detallado
+                    desglose: {
+                        paginaWeb: {
+                            descripcion: "Página web base (home, nosotros, contacto, FAQ, etc.)",
+                            cantidad: 1,
+                            precioUnitario: precios.base,
+                            total: costoBase
+                        },
+                        paginasServicios: {
+                            descripcion: "Páginas adicionales de servicios",
+                            cantidad: serviciosLista.length,
+                            precioUnitario: precios.servicio,
+                            total: costoServicios,
+                            servicios: serviciosLista
+                        },
+                        copywriting: {
+                            descripcion: "Servicio de copywriting por página",
+                            cantidad: formData.get('textos') === 'copywriting' ? paginasTotales : 0,
+                            precioUnitario: precios.copywriting,
+                            total: costoCopywriting,
+                            activo: formData.get('textos') === 'copywriting'
+                        },
+                        dominio: {
+                            descripcion: "Registro de dominio anual",
+                            cantidad: formData.get('dominio') === 'necesita' ? 1 : 0,
+                            precioUnitario: precios.dominio,
+                            total: costoDominio,
+                            activo: formData.get('dominio') === 'necesita'
+                        },
+                        hosting: {
+                            descripcion: "Hosting mensual",
+                            cantidad: formData.get('hosting') === 'necesita' ? 1 : 0,
+                            precioUnitario: precios.hosting,
+                            total: costoHostingMensual,
+                            activo: formData.get('hosting') === 'necesita',
+                            tipo: "mensual"
+                        },
+                        mantenimiento: {
+                            descripcion: "Mantenimiento mensual",
+                            cantidad: 0, // No aplicado automáticamente
+                            precioUnitario: precios.mantenimiento,
+                            total: 0,
+                            activo: false,
+                            tipo: "mensual",
+                            nota: "Cualquier actualización futura puede tener un costo mayor sin este servicio"
+                        }
+                    },
+                    
+                    // Información adicional
+                    seccionesSeleccionadas: seccionesLista,
+                    serviciosDetalle: serviciosLista,
+                    funcionalidadesSeleccionadas: funcionalidadesLista,
+                    monedaDisplay: "USD",
+                    fechaCalculo: new Date().toISOString()
+                };
+
+                // Combinar datos del formulario con cálculos
+                const dataCompleta = {
+                    ...structuredData,
+                    precios: calculosPrecios
+                };
+
+                fetch('https://n8n.ibpweb.site/webhook/formularioWeb', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(dataCompleta)
+                })
+                .then(response => {
+                    if (response.ok) {
+                        showSuccessMessage();
+                        this.reset();
+                        // Restablecer fecha
+                        document.getElementById('fechaFirma').valueAsDate = new Date();
+                        // Reestablecer secciones por defecto
+                        document.getElementById('inicio').checked = true;
+                        document.getElementById('nosotros').checked = true;
+                        document.getElementById('contacto-seccion').checked = true;
+                        document.getElementById('faq').checked = true;
+                        document.getElementById('testimonios').checked = true;
+                        document.getElementById('espanol').checked = true;
+                        // Ocultar campo de dominio
+                        hideElement(document.getElementById('dominio-existente-group'));
+                    } else {
+                        throw new Error('Error en el envío');
+                    }
+                })
+                .catch(error => {
+                    showErrorMessage('Hubo un error al enviar el formulario. Por favor, revise su conexión a internet e inténtelo nuevamente.');
+                })
+                .finally(() => {
+                    // Rehabilitar botón
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = `
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 8px; vertical-align: middle;">
+                            <path d="M2,21L23,12L2,3V10L17,12L2,14V21Z" fill="currentColor"/>
+                        </svg>
+                        Enviar Formulario
+                    `;
+                });
+            } else {
+                showErrorMessage('Por favor, corrija los errores marcados en rojo antes de enviar el formulario.');
+            }
+        });
+
+        // Efecto de hover en checkboxes
+        document.querySelectorAll('.checkbox-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                if (e.target.type !== 'checkbox' && e.target.type !== 'radio') {
+                    const input = this.querySelector('input');
+                    if (input.type === 'checkbox') {
+                        input.checked = !input.checked;
+                        // Disparar evento change manualmente
+                        input.dispatchEvent(new Event('change'));
+                    } else if (input.type === 'radio') {
+                        input.checked = true;
+                        input.dispatchEvent(new Event('change'));
+                    }
+                }
+            });
+        });
+
+        // Animación suave al hacer scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Agregar animación de spin para el loader
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes spin {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
